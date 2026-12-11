@@ -7,12 +7,11 @@
     }
   },
   "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ffmpeg && python3 -m pip install --user --break-system-packages -U yt-dlp 'curl_cffi>=0.10,<0.17'",
-  "postStartCommand": "bash -lc 'pkill -f \"node server.js\" 2>/dev/null; nohup env PATH=$HOME/.local/bin:$PATH PORT=3000 node server.js > /tmp/nazzel.log 2>&1 & sleep 2; curl -s -o /dev/null -w \"health:%{http_code}\\n\" http://localhost:3000/api/health >> /tmp/nazzel.log'",
+  "postStartCommand": "bash -lc 'pkill -f \"node server.js\" 2>/dev/null; nohup env PATH=$HOME/.local/bin:$PATH PORT=3000 node server.js > /tmp/nazzel.log 2>&1 & sleep 3; gh codespace ports visibility 3000:public -c $CODESPACE_NAME || true; curl -s -o /dev/null -w \"local health: %{http_code}\\n\" http://localhost:3000/api/health >> /tmp/nazzel.log'",
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": {
       "label": "nazzel",
-      "visibility": "public",
       "onAutoForward": "notify"
     }
   },
