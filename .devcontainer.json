@@ -7,7 +7,7 @@
     }
   },
   "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ffmpeg && python3 -m pip install --user --break-system-packages -U yt-dlp 'curl_cffi>=0.10,<0.17'",
-  "postStartCommand": "bash -lc 'pkill -f \"node server.js\" 2>/dev/null; pkill -f cloudflared 2>/dev/null; nohup env PATH=$HOME/.local/bin:$PATH PORT=3000 node server.js > /tmp/nazzel.log 2>&1 & sleep 3; if [ ! -x /tmp/cloudflared ]; then curl -sL -o /tmp/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && chmod +x /tmp/cloudflared; fi; nohup /tmp/cloudflared tunnel --url http://localhost:3000 --no-autoupdate > /workspaces/nazzel-site/tunnel.log 2>&1 & sleep 15; grep -o \"https://[a-z0-9-]*\\.trycloudflare\\.com\" /workspaces/nazzel-site/tunnel.log | head -1 >> /workspaces/nazzel-site/tunnel.log'",
+  "postStartCommand": "bash s.sh",
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": {
