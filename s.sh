@@ -45,7 +45,7 @@ open(p, 'w', encoding='utf-8').write(s)
 print('redirect page ->', url)
 PY
 
-git add docs/index.html url.txt
+git add docs/index.html
 git commit -qm "live url $(date -u +%Y-%m-%dT%H:%M:%SZ)" || true
 git pull --rebase -q origin main || true
 git push -q origin main || true
