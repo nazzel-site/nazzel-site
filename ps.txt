@@ -1,5 +1,0 @@
-36:2026-12-11 22:00:12.543Z: Running the postStartCommand from devcontainer.json...
-39:2026-12-11 22:00:12.693Z: postStartCommand from devcontainer.json failed with exit code 143. Skipping any further user-provided commands.
-52:2026-12-11 22:00:12.694Z: {"outcome":"error","message":"Command failed: /bin/sh -c bash -lc 'pkill -f \"node server.js\" 2>/dev/null; pkill -f cloudflared 2>/dev/null; nohup env PATH=$HOME/.local/bin:$PATH PORT=3000 node server.js > /tmp/nazzel.log 2>&1 & sleep 3; if [ ! -x /tmp/cloudflared ]; then curl -sL -o /tmp/cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && chmod +x /tmp/cloudflared; fi; nohup /tmp/cloudflared tunnel --url http://localhost:3000 --no-autoupdate > /workspaces/nazzel-site/tunnel.log 2>&1 & sleep 15; grep -o \"https://[a-z0-9-]*\\.trycloudflare\\.com\" /workspaces/nazzel-site/tunnel.log | head -1 >> /workspaces/nazzel-site/tunnel.log'","description":"postStartCommand from devcontainer.json failed.","containerId":"82e952acd8bef092bca829587b1d4186b8a2ff3c377b2d5f7e6be55778c9539c"}
---ps--
---nlog--
