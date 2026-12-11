@@ -7,7 +7,7 @@
     }
   },
   "postCreateCommand": "sudo apt-get update && sudo apt-get install -y ffmpeg && python3 -m pip install --user --break-system-packages -U yt-dlp 'curl_cffi>=0.10,<0.17'",
-  "postStartCommand": "bash s.sh",
+  "postStartCommand": "nohup bash -lc 'cd /workspaces/nazzel-site && sleep 2 && bash s.sh' > /tmp/poststart.log 2>&1 & echo postStart launched",
   "forwardPorts": [3000],
   "portsAttributes": {
     "3000": {
