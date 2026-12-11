@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>نزّل — تحميل فيديوهات من اللينك</title>
+<meta name="description" content="الصق لينك تيك توك أو إنستغرام أو فيسبوك وحمّل الفيديو بجودة عالية." />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+<div class="glow glow-a"></div>
+<div class="glow glow-b"></div>
+
+<header class="top">
+  <a class="brand" href="/">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+    </span>
+    <span class="brand-name">نزّل</span>
+  </a>
+  <span class="badge">نسخة تجريبية</span>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>حمّل الفيديو من اللينك<br /><span class="grad">في ثانية</span></h1>
+    <p class="sub">الصق لينك الفيديو من تيك توك، إنستغرام أو فيسبوك، واختار الجودة، وهنحمّلهولك.</p>
+
+    <form id="form" class="pastebar" autocomplete="off">
+      <div class="input-wrap">
+        <svg class="link-ico" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>
+        <input id="url" name="url" type="text" dir="ltr" inputmode="url" spellcheck="false"
+               placeholder="https://www.tiktok.com/@user/video/..." aria-label="لينك الفيديو" />
+        <button type="button" id="pasteBtn" class="ghost" title="الصق من الحافظة">الصق</button>
+      </div>
+      <button type="submit" id="goBtn" class="cta">حمّل</button>
+    </form>
+
+    <ul class="platforms" aria-label="المواقع المدعومة">
+      <li data-p="tiktok"><i class="dot tiktok"></i>تيك توك</li>
+      <li data-p="instagram"><i class="dot instagram"></i>إنستغرام</li>
+      <li data-p="facebook"><i class="dot facebook"></i>فيسبوك</li>
+    </ul>
+  </section>
+
+  <section id="alert" class="alert" hidden></section>
+
+  <section id="card" class="card" hidden>
+    <div class="thumb-wrap">
+      <img id="thumb" class="thumb" alt="" />
+      <span id="platformTag" class="platform-tag"></span>
+      <span id="durationTag" class="duration-tag"></span>
+    </div>
+    <div class="card-body">
+      <h2 id="title" class="title">—</h2>
+      <p id="meta" class="meta"></p>
+
+      <div class="controls">
+        <label class="field">
+          <span>الجودة</span>
+          <select id="quality">
+            <option value="best">أفضل جودة</option>
+            <option value="1080">1080p</option>
+            <option value="720">720p</option>
+            <option value="480">480p</option>
+            <option value="audio">صوت فقط (MP3)</option>
+          </select>
+        </label>
+        <button id="dlBtn" class="cta wide">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/></svg>
+          حمّل الفيديو
+        </button>
+      </div>
+
+      <div id="progressWrap" class="progress-wrap" hidden>
+        <div class="bar"><div id="bar" class="bar-fill"></div></div>
+        <div class="progress-row">
+          <span id="statusText">بنجهّز…</span>
+          <span id="pct" class="pct">0%</span>
+        </div>
+      </div>
+
+      <a id="saveLink" class="save" hidden href="#">اضغط لو التحميل مبدأش لوحده</a>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="step"><span class="n">1</span><h3>انسخ اللينك</h3><p>من زرار المشاركة في التطبيق أو من المتصفح.</p></div>
+    <div class="step"><span class="n">2</span><h3>الصقه هنا</h3><p>وبنقرا الفيديو وبيبانلك زي ما هو.</p></div>
+    <div class="step"><span class="n">3</span><h3>حمّل</h3><p>اختار الجودة والملف بيوصل للتليفون أو اللابتوب.</p></div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>بيشتغل على اللينكات العامة بس. حمّل الفيديوهات اللي ليك حق فيها، واحترم حقوق أصحابها.</p>
+</footer>
+
+<script src="/app.js"></script>
+</body>
+</html>
